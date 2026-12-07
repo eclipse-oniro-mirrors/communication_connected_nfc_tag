@@ -65,6 +65,7 @@ std::string BuildErrorMessage(int errCode);
 int FormatErrorCode(ErrCode statusCode);
 napi_value GenerateBusinessError(const napi_env &env, int errCode, const std::string &errMessage);
 napi_value CheckNfcStatusCodeAndThrow(const napi_env &env, ErrCode statusCode);
+napi_value EmulatorNotSupport(napi_env env, napi_callback_info info);
 
 }  // namespace NFC
 }  // namespace OHOS

@@ -60,6 +60,20 @@ static napi_value InitJs(napi_env env, napi_value exports)
 {
     HILOGI("Init, nfc_napi_entry");
 
+#ifdef IS_EMULATOR
+    napi_property_descriptor desc[] = {
+        DECLARE_NAPI_FUNCTION("init", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("uninit", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("initialize", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("uninitialize", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("readNdefTag", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("writeNdefTag", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("read", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("write", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("on", EmulatorNotSupport),
+        DECLARE_NAPI_FUNCTION("off", EmulatorNotSupport),
+    };
+#else
     napi_property_descriptor desc[] = {
         DECLARE_NAPI_FUNCTION("init", Init),
         DECLARE_NAPI_FUNCTION("uninit", Uninit),
@@ -72,6 +86,7 @@ static napi_value InitJs(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("on", On),
         DECLARE_NAPI_FUNCTION("off", Off),
     };
+#endif
 
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(napi_property_descriptor), desc));
     CreateEnumNfcRfType(env, exports);

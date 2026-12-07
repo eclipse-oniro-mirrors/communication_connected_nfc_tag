@@ -24,10 +24,13 @@ namespace NFC {
 static constexpr int BUSI_ERR_PERM = 201; // Permission denied.
 static constexpr int BUSI_ERR_PARAM = 401; // The parameter check failed.
 static constexpr int BUSI_ERR_CAPABILITY = 801; // Capability not supported.
+static constexpr int BUSI_ERR_EMULATOR = 804; // The capability is not supported on the emulator at this time.
 static constexpr int BUSI_ERR_NFC_STATE_INVALID = 3200101; // Connected NFC tag running state is abnormal in service.
 
 const static std::string KEY_CODE = "code";
 const std::string NFC_PERM_DESC = "ohos.permission.NFC_TAG";
+static constexpr const char* ERR_EMULATOR_NOT_SUPPORT =
+    "The capability is not supported on the emulator at this time";
 static constexpr int ARGS_TWO = 2;
 
 #define NAPI_NFCTAG_CALL_RETURN(func)                                      \
@@ -331,6 +334,15 @@ napi_value GenerateBusinessError(const napi_env &env, int errCode, const std::st
     napi_create_error(env, code, message, &businessError);
     napi_set_named_property(env, businessError, KEY_CODE.c_str(), code);
     return businessError;
+}
+
+napi_value EmulatorNotSupport(napi_env env, napi_callback_info info)
+{
+    (void)info;
+    HILOGE("%{public}s", ERR_EMULATOR_NOT_SUPPORT);
+    napi_value error = GenerateBusinessError(env, BUSI_ERR_EMULATOR, ERR_EMULATOR_NOT_SUPPORT);
+    napi_throw(env, error);
+    return CreateUndefined(env);
 }
 
 int FormatErrorCode(ErrCode statusCode)
