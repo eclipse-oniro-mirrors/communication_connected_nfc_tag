@@ -21,6 +21,9 @@ ohos_shared_library("connectedtag") {
     "$NFC_TAG_DIR/interfaces/inner_api/include",
   ]
   defines = [ "NFC_TAG_HILOG" ]
+  if (is_emulator) {
+    defines += [ "IS_EMULATOR" ]
+  }
   branch_protector_ret = "pac_ret"
   sanitize = global_sanitize
 
